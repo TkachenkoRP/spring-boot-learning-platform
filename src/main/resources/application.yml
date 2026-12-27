@@ -1,0 +1,37 @@
+# Общие настройки. Все параметры подключения к БД берутся из переменных окружения.
+# Профили: dev (по умолчанию), prod, test (см. src/test/resources).
+spring:
+  application:
+    name: edu-platform
+  profiles:
+    default: dev
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/eduplatform}
+    username: ${DB_USERNAME:edu}
+    password: ${DB_PASSWORD:edu}
+  jpa:
+    # Намеренно выключено: ленивые коллекции нельзя читать вне транзакции -> LazyInitializationException.
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${DDL_AUTO:update}
+    properties:
+      hibernate:
+        # Пакетная подгрузка ленивых связей смягчает проблему N+1.
+        default_batch_fetch_size: 16
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  seed:
+    enabled: ${APP_SEED_ENABLED:false}

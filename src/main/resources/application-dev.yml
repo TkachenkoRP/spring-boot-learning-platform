@@ -1,0 +1,15 @@
+# Профиль разработки: локальный PostgreSQL, SQL в логах, демо-данные включены.
+spring:
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  level:
+    com.example.eduplatform: DEBUG
+
+app:
+  seed:
+    enabled: ${APP_SEED_ENABLED:true}
